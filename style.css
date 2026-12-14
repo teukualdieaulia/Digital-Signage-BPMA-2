@@ -1,0 +1,497 @@
+.viewport-stage {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #0e4c2a;
+}
+
+.element-dashboard {
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  background-color: #0e4c2a;
+  background-image: url("./img/01%20%C2%B7%20Template%20digital%20signage%20BPMA.png");
+  background-size: 1920px 1080px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Header (y: 0..144) */
+.signage-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 144px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 20px 48px 14px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.logo-card {
+  height: 88px;
+  padding: 11px 22px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.logo-card img {
+  height: 64px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.header-divider {
+  width: 2px;
+  height: 68px;
+  background-color: rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.header-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.header-right-pill {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: rgba(6, 34, 17, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.header-clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.header-clock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2ce062;
+  box-shadow: 0 0 0 4px rgba(44, 224, 98, 0.22);
+  flex-shrink: 0;
+}
+
+.header-clock {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.header-date {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.pill-divider {
+  width: 1px;
+  height: 46px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-org-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.header-org-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.header-org-url {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.1px;
+}
+
+/* Left Sidebar: Real-Time Jadwal Shalat aligned to template card (x:48..423, y:144..944) */
+.prayer-card {
+  position: absolute;
+  left: 48px;
+  top: 144px;
+  width: 376px;
+  height: 801px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* Transparent header lets exact green + BPMA watermark from template PNG show through (y:144..274 = 130px) */
+.prayer-card-head {
+  height: 130px;
+  padding: 26px 26px 18px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.prayer-card-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+.prayer-card-sub {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.prayer-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px 14px;
+  background-color: #ffffff;
+  border-radius: 0 0 18px 18px;
+}
+
+.prayer-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.prayer-city-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #556b5f;
+}
+
+.prayer-hijri {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16843b;
+  text-align: right;
+}
+
+.prayer-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.prayer-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-radius: 12px;
+  background-color: #f9fcfa;
+  border: 1px solid #e6f0e9;
+  transition: background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.prayer-row:nth-child(odd) {
+  background-color: #eff6f1;
+}
+
+.prayer-row.prayer-active {
+  background: linear-gradient(90deg, #daf3e2 0%, #eefaf2 100%);
+  border: 1.5px solid #2eb357;
+  box-shadow: 0 4px 12px rgba(24, 138, 60, 0.14);
+}
+
+.prayer-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.prayer-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: rgba(24, 138, 60, 0.1);
+  color: #188a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.prayer-row.prayer-active .prayer-icon {
+  background-color: #1ea348;
+  color: #ffffff;
+}
+
+.prayer-name {
+  font-size: 21px;
+  font-weight: 600;
+  color: #1b3426;
+}
+
+.prayer-row.prayer-active .prayer-name {
+  font-weight: 700;
+  color: #0e632b;
+}
+
+.prayer-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.prayer-badge {
+  display: none;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background-color: #1ca346;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.prayer-row.prayer-active .prayer-badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+.prayer-time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #16843b;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.prayer-row.prayer-active .prayer-time {
+  color: #0e632b;
+}
+
+/* Bottom Callout inside Prayer Card */
+.jeda-box {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background-color: #eaf4ed;
+  border-left: 4px solid #c8102e;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.jeda-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #16843b;
+}
+
+.jeda-text {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #123c22;
+}
+
+.jeda-countdown {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #25643d;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer-footnote {
+  margin-top: 8px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6a7d72;
+  flex-shrink: 0;
+}
+
+/* Center Video Stage aligned exactly to template video frame (x:448..1871, y:144..944 -> 1424x801) */
+.video-stage {
+  position: absolute;
+  left: 448px;
+  top: 144px;
+  width: 1424px;
+  height: 801px;
+  background-color: #000000;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: #000000;
+}
+
+/* Bottom Running Text Ticker aligned exactly to template bar (x:49..1870, y:970..1038 -> 1822x69) */
+.ticker-footer {
+  position: absolute;
+  left: 49px;
+  top: 970px;
+  width: 1822px;
+  height: 69px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  background: transparent;
+}
+
+.ticker-badge {
+  width: 235px;
+  flex: 0 0 235px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: transparent;
+}
+
+.ticker-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.ticker-badge-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.jendela-teks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 22px;
+  background: transparent;
+}
+
+.teks-informasi {
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 180px;
+  padding-right: 180px;
+  will-change: transform;
+  animation: ticker-scroll 140s linear infinite;
+}
+
+.teks-informasi .p {
+  width: max-content;
+  flex-shrink: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #162b1f;
+  white-space: nowrap;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
